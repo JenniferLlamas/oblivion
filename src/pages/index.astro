@@ -1,113 +1,30 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Card from "../components/Card.astro";
-import CardImage from "../components/CardImage.astro";
+import About        from "@sections/About.astro";
+import Banner       from "@sections/Banner.astro";
+import Footer       from "@sections/Footer.astro";
+import Galeria      from "@sections/Galeria.astro";
+import Header       from "@sections/Header.astro";
+import BannerVideo  from "@sections/BannerVideo.astro";
+import Eventos      from "@sections/Eventos.astro";
+import Integrantes  from "@sections/Integrantes.astro";
+import Lugares      from "@sections/Lugares.astro";
+import Musica       from "@sections/Musica.astro";
+import SocialMedia  from "@sections/SocialMedia.astro";
+import Layout       from "../layouts/Layout.astro";
 
-import Header from "../components/Header.astro";
-import About from "../components/About.astro";
-import Banner from "../components/Banner.astro";
-import Footer from "../components/Footer.astro";
-import Eventos from "../components/Eventos/index.astro";
-import SocialMedia from "../components/SocialMedia/index.astro";
-import Integrantes from "../components/Integrantes/index.astro";
-import Galeria from "../components/Galeria.astro";
+import "../styles/main.css";
 ---
 
 <Layout title="Oblivion Tj">
   <Header />
   <Banner />
   <About />
-
-  <section id="music" class="bg-gray-950 py-12 px-6">
-    <div class="container mx-auto">
-      <h2 class="text-3xl font-bold mb-8 text-red-500">Música</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="bg-gray-800 rounded-lg p-4">
-          <div
-            class="aspect-square bg-gray-700 rounded-lg mb-4 flex items-center justify-center"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="h-8 w-8 text-red-500"
-            >
-              <polygon points="6 3 20 12 6 21 6 3"></polygon>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-red-500">Rocking All Night</h3>
-          <p class="text-gray-400 mb-4">From our latest album "Unleashed"</p>
-          <button
-            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2 bg-red-500 hover:bg-red-600 text-black"
-          >
-            Play
-          </button>
-        </div>
-        <div class="bg-gray-800 rounded-lg p-4">
-          <div
-            class="aspect-square bg-gray-700 rounded-lg mb-4 flex items-center justify-center"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="h-8 w-8 text-red-500"
-            >
-              <polygon points="6 3 20 12 6 21 6 3"></polygon>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-red-500">Thunderstorm</h3>
-          <p class="text-gray-400 mb-4">From our debut album "Ignite"</p>
-          <button
-            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2 bg-red-500 hover:bg-red-600 text-black"
-          >
-            Play
-          </button>
-        </div>
-        <div class="bg-gray-800 rounded-lg p-4">
-          <div
-            class="aspect-square bg-gray-700 rounded-lg mb-4 flex items-center justify-center"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="h-8 w-8 text-red-500"
-            >
-              <polygon points="6 3 20 12 6 21 6 3"></polygon>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-red-500">Shockwave</h3>
-          <p class="text-gray-400 mb-4">From our album "Aftershock"</p>
-          <button
-            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2 bg-red-500 hover:bg-red-600 text-black"
-          >
-            Play
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <Galeria />
+  <!-- <BannerVideo /> -->
   <Integrantes />
+  <Galeria />
+  <Lugares />
+  <Musica />
+
   <Eventos />
   <SocialMedia />
   <Footer />

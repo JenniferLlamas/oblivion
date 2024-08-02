@@ -1,0 +1,25 @@
+---
+import Card from "@components/Card.astro";
+import CardImage from "@components/CardImage.astro";
+---
+
+<section class="py-12 px-6">
+  <div class="bg-white  py-6 sm:py-8 lg:py-12">
+    <div class="container mx-auto">
+      <h2 class="text-3xl font-bold mb-8">Galeria</h2>
+      <div class="mx-auto max-w-screen  px-4 md:px-8">
+        <div class="grid lg:grid-cols-2 gap-4 md:grid-cols-2 md:gap-6 xl:gap-8">
+          <!-- image - start -->
+          <CardImage src="/galeria/event-3.jpg" title="Guerra Bandas" />
+          <Card src="/galeria/bar5-1.jpg" title="El Club" />
+
+          <Card src="/galeria/event-2.jpg" title="El Club" />
+          <CardImage src="/galeria/event-1.jpg" title="Jalos Bar" />
+
+          <CardImage src="/galeria/event-3.jpg" title="Guerra Bandas" />
+          <Card src="/galeria/bar5-1.jpg" title="El Club" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.container{
+    max-width: 1200px;
+}
+h1,h2{
+    text-transform: uppercase;
+}

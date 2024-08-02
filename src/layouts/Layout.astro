@@ -10,6 +10,7 @@ const { title } = Astro.props;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <title>{title}</title>
     <meta name="description" content="Astro description" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,42 +20,31 @@ const { title } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-      <slot />
+    <div class="loader"></div>
+    <slot />
   </body>
 </html>
 <style is:global>
-  :root {
-    --accent: 255, 119, 116;
-    --accent-light: 253, 125, 125;
-    --accent-dark: 235, 87, 87;
-    --accent-gradient: linear-gradient(
-      48deg,
-      rgba(205, 0, 52, 0.4010854341736695) 8%,
-      rgba(1, 23, 34, 0.8) 64%,
-      rgba(1, 23, 34, 1) 0%
-    );
-  }
   html {
-    font-family: "Montserrat", sans-serif;
-    background: #011925;
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+    font-style: normal;
+    background: #ffffff;
     scroll-behavior: smooth;
   }
-  code {
-    font-family:
-      Menlo,
-      Monaco,
-      Lucida Console,
-      Liberation Mono,
-      DejaVu Sans Mono,
-      Bitstream Vera Sans Mono,
-      Courier New,
-      monospace;
-  }
-  svg:hover {
-    color: #ef4444;
+  h1,h2{
+    font-family: "JetBrains Mono", monospace;
   }
 </style>

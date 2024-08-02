@@ -1,0 +1,30 @@
+---
+interface Props {
+  nombre: string;
+  posicion: string;
+  url: string;
+}
+
+const { nombre, posicion, url } = Astro.props;
+---
+
+<div
+  class="bg-black w-3/5 p-2 lg:w-3/5 md:w-11/12 flex flex-col items-center border-2 border-black transition duration-200 hover:scale-105 hover:shadow-md"
+>
+  <img
+    src={url}
+    alt={nombre}
+    class="mb-4"
+    style="aspect-ratio: 300 / 400; object-fit: cover; filter: grayscale(1); "
+  />
+  <h3 class="text-base text-white font-bold mt-4 uppercase nombre">{nombre}</h3>
+  <p class="text-sm text-white mb-2 uppercase font-thin posicion">{posicion}</p>
+</div>
+<style>
+  .nombre {
+    letter-spacing: 1px;
+  }
+  .posicion {
+    letter-spacing: 2px;
+  }
+</style>
