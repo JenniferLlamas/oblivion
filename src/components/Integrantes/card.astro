@@ -9,7 +9,12 @@ const { nombre, posicion, url } = Astro.props;
 ---
 
 <div
-  class="bg-black w-3/5 p-2 lg:w-3/5 md:w-11/12 flex flex-col items-center border-2 border-black transition duration-200 hover:scale-105 hover:shadow-md"
+  class="bg-black  p-2 flex flex-col items-center border-2 border-black w-full
+  lg:w-full  
+  md:w-11/12
+  sm:w-full sm:h-auto
+  transition duration-200 
+  hover:scale-105 hover:shadow-md"
 >
   <img
     src={url}

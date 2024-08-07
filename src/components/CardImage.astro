@@ -8,13 +8,12 @@ const { src,title } = Astro.props;
 ---
 
 <a
-  href="#"
-  class="group relative flex h-48 items-end overflow-hidden  bg-gray-100 shadow-lg md:h-80"
+  class="group relative flex h-48 items-end overflow-hidden  bg-black shadow-lg md:h-80"
 >
   <img
     src={src}
     loading="lazy"
-    alt="Photo by Minh Pham"
+    alt={title}
     class="absolute inset-0 h-full w-full object-cover object-center transition duration-200 group-hover:scale-110"
   />
 

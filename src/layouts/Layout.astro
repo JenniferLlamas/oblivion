@@ -30,10 +30,16 @@ const { title } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div class="loader"></div>
-    <slot />
+    <!-- <div id="preloader">
+      <div class="loader"></div>
+    </div> -->
+      <slot />
   </body>
 </html>
 <style is:global>
@@ -44,7 +50,62 @@ const { title } = Astro.props;
     background: #ffffff;
     scroll-behavior: smooth;
   }
-  h1,h2{
+  h1,
+  h2 {
     font-family: "JetBrains Mono", monospace;
   }
+  /* HTML: <div class="loader"></div> */
+  .loader {
+    width: 80px;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 50%;
+    bottom: 50%;
+    left: 50%;
+    right: 50%;
+    margin: auto;
+    z-index: 999;
+  }
+  .loader:before,
+  .loader:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffb940;
+    box-shadow: 0 0 0 50px;
+    clip-path: polygon(
+      50% 0%,
+      61% 35%,
+      98% 35%,
+      68% 57%,
+      79% 91%,
+      50% 70%,
+      21% 91%,
+      32% 57%,
+      2% 35%,
+      39% 35%
+    );
+  }
+  .loader:after {
+    animation: l5 1s infinite;
+    transform: perspective(300px) translateZ(0px);
+  }
+  @keyframes l5 {
+    to {
+      transform: perspective(300px) translateZ(150px);
+      opacity: 0;
+    }
+  }
 </style>
+<!-- <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    window.onload = function () {
+      // Ocultar el preloader después de que la página se haya cargado completamente
+      var preloader = document.getElementById("preloader");
+      var content = document.getElementById("content");
+
+      preloader.style.display = "none";
+      content.style.display = "block";
+    };
+  });
+</script> -->

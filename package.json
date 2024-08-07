@@ -16,9 +16,7 @@
     "@types/react": "^18.2.79",
     "@types/react-dom": "^18.2.25",
     "astro": "^4.6.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-h5-audio-player": "^3.9.1"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.19",

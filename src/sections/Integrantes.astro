@@ -2,12 +2,15 @@
 import Card from "@components/Integrantes/card.astro";
 ---
 
-<section id="members" class="py-12 px-6">
+<section id="integrantes" class="py-12 px-6">
   <div class="container mx-auto">
-    <h2 class="text-3xl font-bold mb-8">Integrantes</h2>
-    <div class="flex-row justify-center content-center justify-items-center">
+    <h2 class="text-3xl font-bold mb-8 ">Integrantes</h2>
+    <div class="flex-row justify-around justify-items-center ">
       <div
-        class="grid md:grid-cols-3 lg:grid-cols-3 sm:grid-cols-1 justify-between place-items-center  md:gap-6 gap-y-10 gap-x-1"
+        class="grid gap-4 justify-around place-items-center 
+        lg:grid-cols-3 
+        md:grid-cols-3 md:gap-6
+        sm:grid-cols-1 "
       >
         <Card
           nombre="Leonardo Castillo "
@@ -31,10 +34,6 @@ import Card from "@components/Integrantes/card.astro";
 </section>
 <style>
   .svg-background {
-    /* background: red;
-    background-image: url("/galeria/Vector.svg");
-    background-size: contain;
-    background-repeat: no-repeat; */
     margin-top: 100px;
   }
 </style>

@@ -1,119 +1,145 @@
 ---
 import Layout from "../layouts/LayoutRadio.astro";
-import Header from "../components/Header
-import Footer from "../components/Footer.astro";
-import Banner from "../components/Radiock/Banner.astro";
 import CardImage from "../components/CardImage.astro";
+import Header from "../components/Radiock/Header.astro";
+import Banner from "../components/Radiock/Banner.astro";
+import Footer from "../components/Radiock/Footer.astro";
+import SocialMedia from "../components/Radiock/SocialMedia.astro";
 ---
 
 <Layout title="Radiock">
   <Header />
   <section
-    class="embed-responsive embed-responsive-21by9 relative w-full overflow-hidden"
+    id="inicio"
+    class="py-12 px-6 h-screen w-full bg-gradient-to-r from-violet-500 to-purple-500"
   >
-    <video autoplay="" loop="" id="video-banner" class="video-banner"
-      ><source src="/radiock/retro.mp4" type="video/mp4" />Your navigator not
-      support this media file</video
-    >
-  </section>
-
-  <section class="h-screen">
-    <div class="container mx-auto h-full">
-      <div
-        class="flex flex-row flex-wrap justify-around items-center h-full mx-auto"
-      >
-        <div class="flex-2 md:flex-1 center p-16 md:p-8">
+    <div class="container mx-auto">
+      <div class="grid md:grid-cols-2 sm:grid-cols-1 gap-4">
+        <div
+          class="flex flex-col justify-around items-start content-between w-full h-full px-8"
+        >
           <h1 class="text-white font-bold">
-            <span class="text-red-500">R</span>adi<span class="text-red-500">ock</span>
+            <span class="text-red-500">R</span>adi<span class="text-red-500"
+              >ock</span
+            >
           </h1>
           <h3 class="text-white font-semibold mt-4">
             Canal de Twitch dedicado al rock de Tijuana
           </h3>
-          <p class="xl:text-2xl lg:text-xl sm:text-xl text-white mt-4">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
+          <p
+            class="xl:text-2xl lg:text-xl sm:text-xl text-white mt-4 capitalize"
+          >
+            Proyecto de Radio de Rock tijuanense que da espacio a las bandas y
+            músicos de la ciudad en un formato unico.
           </p>
-          <div class="flex text-center mt-20 md:mt-4">
-            <button class="btn btn-blue rounded text-whit">Ir al Canal</button>
+          <div class="flex text-center">
+            <a
+              target="_blank"
+              href="https://www.twitch.tv/radiock_tj"
+              class="mt-8 bg-transparent text-white text-base font-semibold py-2.5 px-6 border-2 border-white rounded hover:bg-white hover:text-black transition duration-300 ease-in-out"
+            >
+              Ir al Canal
+            </a>
           </div>
         </div>
-        <div class="flex-1 md:flex:1 center">
-          <img
-            src="/radiock/logo.jpeg"
-            alt="Alter Ego "
-            class="mx-auto text-center lg:w-1/2 md:w-1/2 sm:w-1/4 border-4"
-          />
+        <div class="content-end items-end justify-end justify-self-end">
+          <img src="/radiock/logo.jpeg" alt="Radiock logo " class="border-4 w-1/2 mx-auto md:max-w-max sm:max-w-xs " />
         </div>
       </div>
     </div>
   </section>
 
-  <section id="originals" class="pt-20 pb-10 lg:pt-[120px] lg:pb-20">
+  <section
+    id="bandas"
+    class="py-12 px-6 pt-20 pb-10 lg:pt-[120px] lg:pb-20 bg-black"
+  >
     <div class="container mx-auto">
       <div class="flex flex-row items-center h-full mx-auto">
         <div class="flex-2 md:flex-1 center p-16 md:p-8">
-          <h1 class="text-white text-center font-bold">Bandas Locales</h1>
-          <p class="text-white text-center text-lg mt-4">
+          <h2
+            class="text-white text-center sm:text-4xl text-2xl font-bold mb-6 capitalize"
+          >
+            Bandas Locales
+          </h2>
+          <p class="text-white text-center text-lg mt-4 capitalize">
             Estas son algunas bandas que suenan con nosotros
           </p>
         </div>
       </div>
-    </div>
 
-    <div class="container mx-auto">
-      <div class="flex">
-        <CardImage src="/canciones/circo.png" />
-        <CardImage src="/canciones/fenix.png" />
-        <CardImage src="/canciones/lapena2.jpeg" />
-
-        <CardImage src="/canciones/porfin.jpg" />
-        <CardImage src="/canciones/carnita_asada.jpg" />
+      <div
+        class="grid lg:grid-cols-3 md:grid-cols-1 sm:grid-cols-1 gap-4 items-start"
+      >
+        <CardImage
+          title="Bailarina Sin Cabeza"
+          src="/radiock/bandas/bailarina/logo.jpg"
+        />
+        <CardImage
+          title="Infortunio"
+          src="/radiock/bandas/infortunio/logo.png"
+        />
+        <CardImage title="Bluesfire" src="/radiock/bandas/bluesfire/logo.png" />
       </div>
-      <div class="flex">
-        <CardImage src="/canciones/life.jpg" />
-
-        <CardImage src="/canciones/fenix.png" />
-        <CardImage src="/canciones/lapena2.jpeg" />
+      <div class="grid lg:grid-cols-3 md:grid-cols-1 sm:grid-cols-1 gap-4">
+        <CardImage
+          title="Jumping Beans"
+          src="/radiock/bandas/jumpingbeans/logo.png"
+        />
+        <CardImage title="Oblivion" src="/radiock/bandas/oblivion/logo.png" />
+        <CardImage title="Stridulus" src="/radiock/bandas/stridulus/logo.png" />
       </div>
     </div>
-    <Banner />
-
-    <Footer />
   </section>
+  <Banner />
 
-  <style>
-    main {
-      margin: auto;
-      padding: 1rem;
-      width: 800px;
-      max-width: calc(100% - 2rem);
-      color: white;
-      font-size: 20px;
-      line-height: 1.6;
-    }
-    .astro-a {
-      position: absolute;
-      top: -32px;
-      left: 50%;
-      transform: translatex(-50%);
-      width: 220px;
-      height: auto;
-      z-index: -1;
-    }
-    h1 {
-      font-size: 4rem;
-      font-weight: 700;
-      line-height: 1;
-      margin-bottom: 1em;
-    }
-    .video-banner {
-      height: 100vh;
-      object-fit: cover;
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-    }
-  </style>
+  <section id="eventos" class="py-12 px-6 bg-black">
+    <div class="container mx-auto">
+      <div class="flex flex-row items-center h-full mx-auto">
+        <div class="flex-2 md:flex-1 center p-16 md:p-8">
+          <h2
+            class="text-white text-center sm:text-4xl text-2xl font-bold mb-6 capitalize"
+          >
+            primer evento organizado por nosotros
+          </h2>
+        </div>
+      </div>
+      <img src="/radiock/evento1.jpg" class="w-screen" />
+    </div>
+  </section>
+  <SocialMedia />
+  <Footer />
 </Layout>
+
+<style is:global>
+  main {
+    margin: auto;
+    padding: 1rem;
+    width: 800px;
+    max-width: calc(100% - 2rem);
+    color: white;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  .astro-a {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translatex(-50%);
+    width: 220px;
+    height: auto;
+    z-index: -1;
+  }
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1em;
+  }
+  .video-banner {
+    height: 100vh;
+    object-fit: cover;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+</style>
