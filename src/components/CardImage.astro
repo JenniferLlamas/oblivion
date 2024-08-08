@@ -1,14 +1,15 @@
 ---
 interface Props {
   src: string;
-  title:string
+  title:string;
+  classnames:string
 }
 
-const { src,title } = Astro.props;
+const { src,title,classnames } = Astro.props;
 ---
 
 <a
-  class="group relative flex h-48 items-end overflow-hidden  bg-black shadow-lg md:h-80"
+  class=`group relative flex h-48 items-end overflow-hidden  bg-black shadow-lg md:h-80 ${classnames}`
 >
   <img
     src={src}

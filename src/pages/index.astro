@@ -28,3 +28,64 @@ import "../styles/main.css";
   <SocialMedia />
   <Footer />
 </Layout>
+
+<!-- <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('section');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+    const observerOptionsOut= {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.9
+    };
+    let class_effect ="animate__fadeInUp"
+    const observerCallback = (entries, observer) => {
+      entries.forEach(entry => {
+       
+        if (entry.isIntersecting) {
+          const innerElements = entry.target.querySelectorAll('.animate__animated');
+            innerElements.forEach(inner => {
+              inner.classList.add(class_effect);
+            });
+        } else {
+          entry.target.classList.remove('active');
+          const innerElements = entry.target.querySelectorAll('.animate__animated');
+            innerElements.forEach(inner => {
+              inner.classList.remove(class_effect);
+            });
+        }
+      });
+    };
+    const observerCallbackOut = (entries, observer) => {
+      entries.forEach(entry => {
+       
+        if (entry.isIntersecting) {
+          const innerElements = entry.target.querySelectorAll('.animate__animated');
+            innerElements.forEach(inner => {
+              inner.classList.add("animate__fadeInDown");
+            });
+        } else {
+          entry.target.classList.remove('active');
+          const innerElements = entry.target.querySelectorAll('.animate__animated');
+            innerElements.forEach(inner => {
+              inner.classList.remove("animate__fadeInDown");
+            });
+        }
+      });
+    };
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const observerOut = new IntersectionObserver(observerCallback, observerOptionsOut);
+
+    sections.forEach(section => {
+      console.log(section)
+      observer.observe(section);
+      observerOut.observe(section);
+
+    });
+  });
+</script> -->

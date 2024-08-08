@@ -3,18 +3,22 @@ interface Props {
   nombre: string;
   posicion: string;
   url: string;
+  classnames:string
 }
 
-const { nombre, posicion, url } = Astro.props;
+const { nombre, posicion, url,classnames } = Astro.props;
 ---
 
 <div
-  class="bg-black  p-2 flex flex-col items-center border-2 border-black w-full
+  class=`
+  bg-black  p-2 flex flex-col items-center border-2 border-black w-full
   lg:w-full  
   md:w-11/12
   sm:w-full sm:h-auto
   transition duration-200 
-  hover:scale-105 hover:shadow-md"
+  hover:scale-105 hover:shadow-md 
+  ${classnames}
+  `
 >
   <img
     src={url}
