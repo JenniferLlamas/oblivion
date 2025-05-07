@@ -1,0 +1,12 @@
+---
+interface Props {
+  nombre: string;
+  src: string;
+}
+
+const { nombre, src } = Astro.props;
+---
+
+<div class="swiper-slide">
+  <img src={src} alt={nombre} class="h-[400px] w-[600px]  object-cover" />
+</div>

@@ -1,0 +1,88 @@
+<header
+  class="top-0 z-20 flex h-[60px] w-full px-[10%] max-md:mr-auto md:justify-around"
+>
+  <div class="flex h-[60px] w-[80px]"></div>
+
+  <button
+    class="absolute right-3 top-3 z-50 text-2xl text-white md:hidden"
+    aria-label="menu"
+    id="collapse-btn"
+  >
+    <i id="menu-icon" class="bi bi-list"></i>
+  </button>
+
+  <!-- Menú colapsable -->
+  <div
+    id="collapsible-menu"
+    class="collapsible-header animated-collapse max-md:shadow-lg max-md:drop-shadow-xl transition-all duration-300 max-md:opacity-0 max-md:w-0
+     text-white"
+  >
+    <div
+      class="flex h-full w-max gap-5 text-base max-md:mt-[30px] max-md:flex-col max-md:place-items-end max-md:gap-5 md:mx-auto md:place-items-center"
+    >
+      <a class="header-links" href="#inicio">Historia</a>
+      <a class="header-links" href="#integrantes">Integrantes</a>
+      <a class="header-links" href="#galeria">Galeria</a>
+      <a class="header-links" href="#youtube">Música</a>
+      <a class="header-links" href="#eventos">Eventos</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const RESPONSIVE_WIDTH = 1024;
+    let isHeaderCollapsed = window.innerWidth < RESPONSIVE_WIDTH;
+
+    const collapseHeaderItems = document.getElementById("collapsible-menu");
+    const collapseBtn = document.getElementById("collapse-btn");
+    const menuIcon = document.getElementById("menu-icon");
+
+    function responsive() {
+      if (window.innerWidth > RESPONSIVE_WIDTH) {
+        collapseHeaderItems.style.width = "";
+      }
+    }
+
+    function toggleHeader() {
+      if (isHeaderCollapsed) {
+        collapseHeaderItems.classList.add(
+          "max-md:opacity-100",
+          "max-md:w-[60vw]"
+        );
+        collapseHeaderItems.classList.remove("max-md:opacity-0", "max-md:w-0");
+        menuIcon.classList.replace("bi-list", "bi-x");
+        isHeaderCollapsed = false;
+        setTimeout(
+          () => window.addEventListener("click", onHeaderClickOutside),
+          1
+        );
+      } else {
+        collapseHeaderItems.classList.remove(
+          "max-md:opacity-100",
+          "max-md:w-[60vw]"
+        );
+        collapseHeaderItems.classList.add("max-md:opacity-0", "max-md:w-0");
+        menuIcon.classList.replace("bi-x", "bi-list");
+        isHeaderCollapsed = true;
+        window.removeEventListener("click", onHeaderClickOutside);
+      }
+    }
+
+    function onHeaderClickOutside(e) {
+      if (
+        !collapseHeaderItems.contains(e.target) &&
+        !collapseBtn.contains(e.target)
+      ) {
+        toggleHeader();
+      }
+    }
+
+    collapseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleHeader();
+    });
+
+    window.addEventListener("resize", responsive);
+  });
+</script>

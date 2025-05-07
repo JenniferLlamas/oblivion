@@ -1,0 +1,29 @@
+---
+import CalendarioItem from "./Items/CalendarioItem.astro";
+---
+
+<section class="flex w-full flex-col place-content-center place-items-center p-[5%] max-md:px-[5%]" 
+id="eventos"
+>
+  <div
+    class="slideshow-container flex h-full max-h-[300px] w-full max-w-[1200px] flex-col max-md:mt-10 max-md:h-[450px]"
+  >
+  <h2 class="text-white text-4xl font-semibold max-md:text-2xl self-center md:text-center">
+    Eventos Próximos
+  </h2>
+    <ul role="list" class="divide-y divide-gray-100">
+      <CalendarioItem
+        nombre="Radiock Fest Vol.3"
+        descripcion="Radiock es un organizador de eventos de rock para bandas locales"
+        fecha="05 Abril 2025"
+        url="https://www.facebook.com/Radiocktj"
+      />
+      <CalendarioItem
+        nombre="Rock Music Festival"
+        descripcion="Festival de Musica tributo a grandes del rock"
+        fecha="12 Julio 2025"
+        url="https://www.facebook.com/rock.music.fest"
+      />
+    </ul>
+  </div>
+</section>

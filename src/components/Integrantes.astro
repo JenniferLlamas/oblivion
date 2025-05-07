@@ -1,0 +1,39 @@
+---
+import Integrante from "../components/Cards/Integrante.astro";
+---
+
+<section
+  class="flex w-full flex-col place-content-center place-items-center p-[5%] max-md:px-[5%]"
+  id="integrantes"
+>
+  <h3 class="mt-10 text-5xl font-semibold max-md:text-3xl">
+    Integrantes
+  </h3>
+
+  <div
+    class="mt-8 flex w-full gap-[5%] max-md:flex-col max-md:place-items-center max-md:gap-5 md:place-content-center"
+  >
+    <Integrante
+      src="/integrantes/integrante-3.jpg"
+      nombre="Rene Villar"
+      posicion="Vocalista / Guitarra Principal"
+    />
+    <Integrante
+      src="/integrantes/integrante-1.jpg"
+      nombre="Leo"
+      posicion="Bajista"
+    />
+
+    <Integrante
+      src="/integrantes/integrante-2.jpg"
+      nombre="Jennifer Llamas"
+      posicion="Guitarra Ritmica"
+    />
+
+    <Integrante
+      src="/integrantes/integrante-4.jpg"
+      nombre="Josue Martinez"
+      posicion="Baterista"
+    />
+  </div>
+</section>

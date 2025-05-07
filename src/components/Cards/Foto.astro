@@ -1,0 +1,16 @@
+---
+interface Props {
+  index: number;
+  nombre: string;
+  src: string;
+}
+
+const { index, nombre, src } = Astro.props;
+---
+
+<div
+  key={index}
+  class="min-w-[350px] w-[350px] h-[350px] overflow-clip bg-black sliding-image "
+>
+  <img src={src} alt={nombre} class="object-cover w-full h-full" />
+</div>

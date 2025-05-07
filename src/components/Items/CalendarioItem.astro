@@ -1,0 +1,31 @@
+---
+interface Props {
+  nombre: string;
+  descripcion: string;
+  fecha: string;
+  url: string;
+}
+
+const { nombre, descripcion, fecha, url } = Astro.props;
+---
+
+<li class="flex justify-between gap-x-6 py-5">
+  <div class="flex min-w-0 gap-x-4">
+    <div class="min-w-0 flex-auto">
+      <p class="text-md text-gray-500 font-black">
+        {nombre}
+        <span class="absolute inset-0" aria-hidden="true">
+          <p class="mt-1 text-sm text-red-800">
+            {fecha}
+          </p>
+        </span>
+      </p>
+      <p class="mt-1 truncate text-sm text-gray-500 italic">{descripcion}</p>
+    </div>
+  </div>
+  <div class="shrink-0 sm:flex sm:flex-col sm:items-end">
+    <a href={url} target="_blank" class="mt-1 text-sm text-gray-500">
+      <i class="bi bi-chevron-right"></i>
+    </a>
+  </div>
+</li>

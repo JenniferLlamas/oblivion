@@ -1,0 +1,24 @@
+---
+interface Props {
+  nombre: string;
+  posicion: string;
+  src: string;
+}
+
+const { nombre, posicion, src } = Astro.props;
+---
+
+<div
+  class="relative flex h-[400px] lg:w-[350px] md:w-max[290px] flex-col overflow-hidden shadow-xl border-1 border-gray-400 rounded-lg"
+>
+  <div class="h-full w-full align-middle justify-center">
+    <img src={src} alt={nombre} class="h-full w-full object-cover" />
+  </div>
+  <div
+    class="absolute bottom-0 mt-2 flex w-full flex-col place-items-center bg-[#121212c0] p-2"
+  >
+    <h2 class="text-xl font-medium text-gray-300">{nombre}</h2>
+
+    <a href="" class="mt-2 text-red-800"> {posicion} </a>
+  </div>
+</div>

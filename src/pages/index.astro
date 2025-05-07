@@ -1,0 +1,34 @@
+---
+import Header from "@components/Header.astro";
+import Carousel from "@components/Carousel.astro";
+import Banner from "@components/Banner.astro";
+import Integrantes from "@components/Integrantes.astro";
+import Eventos from "@components/Eventos.astro";
+import Layout from "../layouts/Layout.astro";
+import Calendario from "@components/Calendario.astro";
+import Youtube from "@components/Youtube.astro";
+import Footer from "@components/Footer.astro";
+---
+
+<Layout>
+  <Header />
+  <Banner />
+
+  <!-- <section class="mt-5 flex w-full flex-col place-items-center p-[5%]">
+      <img
+        src="/galeria/oblivion-integrantes.jpg"
+        alt="oblivion logo"
+        class="lg:max-w-[600px]  md:width-full justify-center "
+      />
+  </section> -->
+
+  <Integrantes />
+
+  <Carousel />
+
+  <Youtube />
+  <Calendario />
+
+  <Eventos/>
+  <Footer />
+</Layout>
