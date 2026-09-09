@@ -1,0 +1,99 @@
+---
+import vector from "../../../../public/Vector.svg?raw";
+
+// The supplied SVG is a closed ribbon, not a single stroke. Reuse its
+// left-to-right edge so the animation follows the wave only once.
+const outline = vector.match(/<path\b[^>]*\bd="([^"]+)"/)?.[1];
+const forwardEdge = outline?.match(/H0V([\d.]+)(H[\s\S]*?H1920)/);
+if (!forwardEdge) throw new Error("Vector.svg: expected the original left-to-right pulse outline.");
+const pulsePath = `M0 ${forwardEdge[1]}${forwardEdge[2]}`;
+---
+
+<div class="site-loader" data-site-loader hidden role="status" aria-live="polite" aria-label="Cargando Oblivion">
+  <div class="loader-content">
+    <span class="loader-name" aria-hidden="true">Oblivion</span>
+    <div class="loader-vector">
+      <svg viewBox="0 0 1920 380" fill="none" aria-hidden="true" focusable="false">
+        <path class="pulse-track" d={pulsePath} />
+        <path class="pulse-trace" d={pulsePath} pathLength="1000" />
+        <circle class="pulse-tip" r="5">
+          <animateMotion dur="2.2s" path={pulsePath} calcMode="linear" fill="freeze" />
+        </circle>
+      </svg>
+    </div>
+    <span class="loader-label" aria-hidden="true">Cargando</span>
+  </div>
+</div>
+
+<style>
+  .site-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #000; color: #fff; opacity: 1; transition: opacity .35s ease; }
+  .site-loader[hidden] { display: none; }
+  .site-loader[data-exiting] { opacity: 0; pointer-events: none; }
+  .loader-content { width: 100%; text-align: center; }
+  .loader-name, .loader-label { display: block; font-family: Arial, sans-serif; font-size: .875rem; text-transform: uppercase; letter-spacing: .3em; }
+  .loader-label { color: #a6a6a6; letter-spacing: .15em; }
+  .loader-vector { width: 100%; margin-block: clamp(32px, 7vh, 80px); }
+  .loader-vector svg { display: block; width: 100%; height: auto; max-height: 45vh; overflow: visible; }
+  .loader-vector path { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .pulse-track { stroke: #252525; }
+  .pulse-trace { stroke: #fff; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 4px #ffffff80); animation: trace-vector 2.2s linear forwards; }
+  .pulse-tip { fill: #fff; filter: drop-shadow(0 0 7px #fff); animation: pulse-tip 2.2s linear forwards; }
+  :global(html[data-site-loading]) { overflow: hidden; }
+  :global(html[data-site-loading="loading"] body > :not(.site-loader):not(script)) { visibility: hidden; }
+  @keyframes trace-vector {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes pulse-tip { 0%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .site-loader { display: none; } }
+</style>
+
+<script is:inline>
+  (() => {
+    const loader = document.querySelector("[data-site-loader]");
+    if (!loader || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const root = document.documentElement;
+    const startedAt = performance.now();
+    let exiting = false;
+    let fallback;
+    let exitTimer;
+    const finish = () => {
+      window.clearTimeout(fallback);
+      window.clearTimeout(exitTimer);
+      loader.hidden = true;
+      root.removeAttribute("data-site-loading");
+    };
+    const dismiss = () => {
+      if (exiting) return;
+      exiting = true;
+      root.setAttribute("data-site-loading", "exiting");
+      loader.setAttribute("data-exiting", "");
+      exitTimer = window.setTimeout(finish, 350);
+    };
+
+    // Register the escape hatch before starting any asset-loading work.
+    fallback = window.setTimeout(finish, 5500);
+    root.setAttribute("data-site-loading", "loading");
+    loader.hidden = false;
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) finish();
+    });
+
+    const waitForEssentials = () => {
+      const hero = new Image();
+      const heroReady = new Promise(resolve => {
+        hero.onload = hero.onerror = resolve;
+        const preload = document.querySelector('link[rel="preload"][as="image"]');
+        if (preload) hero.src = preload.href;
+        else resolve();
+      });
+      const ready = Promise.allSettled([heroReady, document.fonts?.ready]);
+      const minimum = new Promise(resolve => window.setTimeout(resolve, Math.max(0, 2400 - (performance.now() - startedAt))));
+      const deadline = new Promise(resolve => window.setTimeout(resolve, Math.max(0, 5000 - (performance.now() - startedAt))));
+      Promise.race([Promise.all([ready, minimum]), deadline]).then(dismiss, dismiss);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", waitForEssentials, { once: true });
+    else waitForEssentials();
+  })();
+</script>

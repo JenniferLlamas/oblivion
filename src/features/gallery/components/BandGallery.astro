@@ -1,0 +1,46 @@
+---
+import GallerySlide from "./GallerySlide.astro";
+import GalleryViewer from "./GalleryViewer.astro";
+import { photos } from "../mock/data";
+import "swiper/css";
+---
+<section class="gallery-section page-section" id="galeria" aria-labelledby="gallery-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Dentro y fuera del escenario</span>
+      <h2 id="gallery-title">En imágenes</h2>
+    </div>
+    <div class="gallery-controls" hidden>
+      <button type="button" data-gallery-previous aria-label="Fotografía anterior">←</button>
+      <button type="button" data-gallery-next aria-label="Fotografía siguiente">→</button>
+      <button type="button" data-gallery-play aria-label="Pausar galería" aria-pressed="false">Pausar</button>
+    </div>
+  </div>
+  <div class="swiper band-gallery" aria-label="Fotografías de Oblivion" aria-roledescription="carrusel">
+    <div class="swiper-wrapper">
+      {photos.map((photo, index) => <GallerySlide {...photo} index={index} />)}
+    </div>
+  </div>
+  <div class="gallery-bottom">
+    <p class="eyebrow">Oblivion / Archivo fotográfico</p>
+    <p class="gallery-counter" aria-live="off"><span data-gallery-current>01</span> / {String(photos.length).padStart(2, "0")}</p>
+  </div>
+  <GalleryViewer />
+</section>
+<style>
+  .gallery-section { border-top: 1px solid var(--rule); overflow: hidden; }
+  .gallery-controls { display: flex; align-items: center; gap: 10px; }
+  .gallery-controls[hidden] { display: none; }
+  .gallery-controls button { min-width: 48px; min-height: 48px; border: 1px solid #666; background: transparent; transition: color .2s, background .2s; }
+  .gallery-controls button:hover { background: #fff; color: #000; }
+  .gallery-controls button[data-gallery-play] { padding-inline: 16px; font-size: .875rem; }
+  .band-gallery { overflow: hidden; width: 100%; }
+  .band-gallery:not(.swiper-initialized) { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .band-gallery:not(.swiper-initialized) .swiper-wrapper { gap: 18px; }
+  .gallery-bottom { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 26px; color: var(--muted); }
+  .gallery-counter { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .875rem; }
+</style>
+<script>
+  import { initializeGallery } from "../hooks/hook.useGallery";
+  document.querySelectorAll<HTMLElement>(".band-gallery").forEach(initializeGallery);
+</script>

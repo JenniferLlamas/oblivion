@@ -1,0 +1,31 @@
+---
+import { pastShows } from "../mock/data";
+---
+<section class="page-section past-shows" id="archivo" aria-labelledby="archive-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">El camino recorrido</span>
+      <h2 id="archive-title">Eventos pasados</h2>
+    </div>
+    <span class="section-note">Archivo de presentaciones</span>
+  </div>
+  <div class="posters-grid">
+    {pastShows.map(({ src, alt }, index) => (
+      <figure class="show-poster">
+        <div class="poster-frame"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+        <figcaption><span>{alt}</span><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<style>
+  .past-shows { padding-top: 20px; }
+  .posters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
+  .poster-frame { background: #141414; overflow: hidden; }
+  img { width: 100%; height: auto; transition: transform .6s; }
+  .show-poster:hover img { transform: scale(1.015); }
+  figcaption { display: flex; justify-content: space-between; gap: 20px; padding-top: 14px; font-size: .875rem; }
+  figcaption span:last-child { color: var(--muted); }
+  @media (max-width: 900px) { .posters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) { .posters-grid { grid-template-columns: 1fr; } }
+</style>

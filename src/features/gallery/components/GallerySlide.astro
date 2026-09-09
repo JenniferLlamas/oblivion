@@ -1,0 +1,21 @@
+---
+import type { Gallery } from "../interfaces";
+type Props = Gallery.GalleryPhoto & { index: number };
+const { nombre, src, className = "", index } = Astro.props;
+---
+<figure class="swiper-slide gallery-photo">
+  <a class="photo-frame" href={src} data-gallery-photo aria-label={`Ampliar fotografía: ${nombre}`}>
+    <img src={src} alt={nombre} class={className} loading="lazy" decoding="async" width="800" height="600" />
+  </a>
+  <figcaption><span>{nombre}</span><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></figcaption>
+</figure>
+<style>
+  .gallery-photo { width: 44%; height: auto; margin: 0; flex-shrink: 0; scroll-snap-align: start; }
+  .photo-frame { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #151515; cursor: zoom-in; }
+  .photo-frame:focus-visible { outline-offset: -4px; }
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+  .gallery-photo:hover img { transform: scale(1.025); }
+  figcaption { display: flex; justify-content: space-between; gap: 18px; padding-top: 14px; font-size: .875rem; }
+  figcaption span:last-child { color: var(--muted); }
+  @media (max-width: 767px) { .gallery-photo { width: 88%; } }
+</style>

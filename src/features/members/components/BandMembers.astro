@@ -1,0 +1,22 @@
+---
+import MemberCard from "./MemberCard.astro";
+import { members } from "../mock/data";
+---
+<section class="page-section members-section" id="integrantes" aria-labelledby="members-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">La banda / Oblivion</span>
+      <h2 id="members-title">Integrantes</h2>
+    </div>
+    <p class="section-note">Cuatro integrantes.<br />Un sonido propio.</p>
+  </div>
+  <div class="members-grid">
+    {members.map((member, index) => <MemberCard {...member} index={index} />)}
+  </div>
+</section>
+<style>
+  .members-section { border-top: 1px solid var(--rule); }
+  .members-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 1000px) { .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; } }
+  @media (max-width: 480px) { .members-grid { grid-template-columns: 1fr; } }
+</style>

@@ -10,14 +10,12 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@components/*":["src/components/*"],
-      "@layouts/*":["src/layouts/*"],
-      "@pages/*":["src/pages/*"],
-      "@sections/*":["src/sections/*"],
-      "@assets/*":["src/assets/*"],
-      "@styles/*":["src/styles/*"],
-
-
+      "@features/*": [
+        "src/features/*"
+      ],
+      "@shared/*": [
+        "src/shared/*"
+      ]
     },
     "jsx": "react-jsx",
     "jsxImportSource": "react"

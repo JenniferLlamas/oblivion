@@ -1,0 +1,20 @@
+---
+import ShowListItem from "./ShowListItem.astro";
+import { upcomingShows } from "../mock/data";
+---
+<section class="page-section upcoming-shows" id="eventos" aria-labelledby="shows-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Nos vemos en el escenario</span>
+      <h2 id="shows-title">Próximos shows</h2>
+    </div>
+    <p class="section-note">Presentaciones / Oblivion</p>
+  </div>
+  <ul role="list" class="shows-list">
+    {upcomingShows.map(show => <ShowListItem {...show} />)}
+  </ul>
+</section>
+<style>
+  .upcoming-shows { border-top: 1px solid var(--rule); }
+  .shows-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #fff; }
+</style>

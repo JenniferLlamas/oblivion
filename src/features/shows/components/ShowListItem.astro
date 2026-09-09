@@ -1,0 +1,32 @@
+---
+import type { Shows } from "../interfaces";
+type Props = Shows.UpcomingShow;
+const { nombre, descripcion, fecha, dateTime, url } = Astro.props;
+const hasDate = /[0-9]/.test(fecha);
+---
+<li class="show-row">
+  <div class="show-date">
+    <span class="eyebrow">Fecha</span>
+    {hasDate ? <time datetime={dateTime}>{fecha}</time> : <span>Por anunciar</span>}
+  </div>
+  <div class="show-description">
+    <h3>{nombre}</h3>
+    <p>{descripcion}</p>
+  </div>
+  {url && url !== "#" && (
+    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Ver evento: ${nombre}`} class="text-link">
+      Ver evento <span aria-hidden="true">↗</span>
+    </a>
+  )}
+</li>
+<style>
+  .show-row { display: grid; grid-template-columns: 1fr 2.5fr auto; align-items: center; gap: 28px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .show-date .eyebrow { margin-bottom: 8px; color: var(--muted); }
+  h3 { font: 400 clamp(2rem, 3.5vw, 4rem)/1.1 var(--font-display); text-transform: uppercase; }
+  .show-description p { color: var(--muted); margin-top: 8px; }
+  @media (max-width: 767px) {
+    .show-row { grid-template-columns: 1fr; gap: 20px; }
+    .show-date { display: flex; gap: 20px; align-items: baseline; }
+    .show-date .eyebrow { margin: 0; }
+  }
+</style>

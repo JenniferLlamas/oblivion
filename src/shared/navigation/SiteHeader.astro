@@ -1,0 +1,61 @@
+---
+const links = [
+  { href: "#inicio", label: "Historia" },
+  { href: "#integrantes", label: "Integrantes" },
+  { href: "#galeria", label: "Galería" },
+  { href: "#youtube", label: "Música" },
+  { href: "#eventos", label: "Eventos" },
+  { href: "#contacto", label: "Contacto" },
+];
+---
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="Oblivion — Inicio">
+    <img src="/logo-white.png" alt="Oblivion" width="160" height="64" />
+  </a>
+  <span class="header-location eyebrow">Tijuana, B.C. / Desde 2012</span>
+  <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle hidden>
+    <span class="menu-label">Menú</span>
+    <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+  </button>
+  <nav id="site-navigation" aria-label="Navegación principal">
+    <div class="navigation-links">
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </div>
+    <span class="navigation-caption eyebrow">Oblivion / Tijuana, México</span>
+  </nav>
+</header>
+<style>
+  .site-header { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px var(--gutter); min-height: 102px; }
+  .brand { position: relative; z-index: 102; flex-shrink: 0; }
+  .brand img { width: 150px; height: 60px; object-fit: contain; }
+  .header-location { color: var(--muted); }
+  .menu-toggle { position: relative; z-index: 102; display: flex; align-items: center; gap: 20px; min-height: 44px; border: 0; padding: 8px 0 8px 16px; background: transparent; }
+  .menu-toggle[hidden] { display: none; }
+  .menu-label { text-transform: uppercase; font-size: .875rem; }
+  .menu-bars { display: grid; gap: 8px; width: 30px; }
+  .menu-bars span { display: block; width: 30px; height: 2px; background: #fff; transition: transform .25s; }
+  [aria-expanded="true"] .menu-bars span:first-child { transform: translateY(5px) rotate(45deg); }
+  [aria-expanded="true"] .menu-bars span:last-child { transform: translateY(-5px) rotate(-45deg); }
+  nav { width: 100%; }
+  .navigation-links { display: flex; flex-wrap: wrap; gap: 24px; }
+  .navigation-links a { color: #a6a6a6; text-transform: uppercase; transition: color .2s; }
+  .navigation-links a:hover, .navigation-links a:focus-visible { color: #fff; }
+  .navigation-caption { display: none; color: var(--muted); }
+  .site-header[data-enhanced] nav { position: fixed; z-index: 100; inset: 0; width: 100%; height: 100dvh; padding: 130px var(--gutter) 40px; background: #000; visibility: hidden; opacity: 0; overflow-y: auto; transition: opacity .25s, visibility .25s; }
+  .site-header[data-enhanced] nav[data-open] { visibility: visible; opacity: 1; }
+  .site-header[data-enhanced] .navigation-links { min-height: 75%; align-content: center; justify-content: center; gap: 20px 40px; }
+  .site-header[data-enhanced] .navigation-links a { font: 400 clamp(3rem, 6.5vw, 7rem)/1.15 var(--font-display); }
+  .site-header[data-enhanced] .navigation-caption { display: block; text-align: center; margin-top: 32px; }
+  @media (max-width: 767px) {
+    .site-header { min-height: 88px; padding-block: 14px; }
+    .brand img { width: 118px; height: 48px; }
+    .header-location { display: none; }
+    .site-header[data-enhanced] .navigation-links { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 12px; }
+    .site-header[data-enhanced] .navigation-links a { font-size: clamp(2rem, 8vw, 3.5rem); }
+    .site-header[data-enhanced] .navigation-caption { text-align: left; }
+  }
+</style>
+<script>
+  import { initializeNavigation } from "./navigation";
+  initializeNavigation();
+</script>
