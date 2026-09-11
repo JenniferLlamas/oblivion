@@ -14,11 +14,18 @@ const pulsePath = `M0 ${forwardEdge[1]}${forwardEdge[2]}`;
     <span class="loader-name" aria-hidden="true">Oblivion</span>
     <div class="loader-vector">
       <svg viewBox="0 0 1920 380" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="pulse-tip-glow">
+            <stop offset="0" stop-color="#fff" stop-opacity=".8" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <path class="pulse-track" d={pulsePath} />
-        <path class="pulse-trace" d={pulsePath} pathLength="1000" />
-        <circle class="pulse-tip" r="5">
-          <animateMotion dur="2.2s" path={pulsePath} calcMode="linear" fill="freeze" />
-        </circle>
+        <path class="pulse-trace" d={pulsePath} />
+        <g class="pulse-tip">
+          <circle r="18" fill="url(#pulse-tip-glow)" />
+          <circle r="5" fill="#fff" />
+        </g>
       </svg>
     </div>
     <span class="loader-label" aria-hidden="true">Cargando</span>
@@ -26,25 +33,22 @@ const pulsePath = `M0 ${forwardEdge[1]}${forwardEdge[2]}`;
 </div>
 
 <style>
-  .site-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #000; color: #fff; opacity: 1; transition: opacity .35s ease; }
+  .site-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #000; color: #fff; opacity: 1; transition: opacity var(--loader-exit-duration, .9s) ease-in-out; }
   .site-loader[hidden] { display: none; }
   .site-loader[data-exiting] { opacity: 0; pointer-events: none; }
-  .loader-content { width: 100%; text-align: center; }
+  .loader-content { width: 100%; text-align: center; transform: scale(1); filter: blur(0); transition: transform var(--loader-exit-duration, .9s) ease-out, filter var(--loader-exit-duration, .9s) ease-in-out; }
+  .site-loader[data-exiting] .loader-content { transform: scale(1.035); filter: blur(8px); }
   .loader-name, .loader-label { display: block; font-family: Arial, sans-serif; font-size: .875rem; text-transform: uppercase; letter-spacing: .3em; }
   .loader-label { color: #a6a6a6; letter-spacing: .15em; }
-  .loader-vector { width: 100%; margin-block: clamp(32px, 7vh, 80px); }
+  .loader-vector { width: 100%; margin-block: clamp(32px, 7vh, 80px); transform-origin: center; }
+  .site-loader:not([hidden]) .loader-vector { will-change: transform, opacity; }
   .loader-vector svg { display: block; width: 100%; height: auto; max-height: 45vh; overflow: visible; }
-  .loader-vector path { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .loader-vector path { fill: none; stroke-width: var(--pulse-stroke-width, 1.5); stroke-linecap: round; stroke-linejoin: round; }
   .pulse-track { stroke: #252525; }
-  .pulse-trace { stroke: #fff; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 4px #ffffff80); animation: trace-vector 2.2s linear forwards; }
-  .pulse-tip { fill: #fff; filter: drop-shadow(0 0 7px #fff); animation: pulse-tip 2.2s linear forwards; }
+  .pulse-trace { stroke: #fff; }
+  .pulse-tip { opacity: 0; }
   :global(html[data-site-loading]) { overflow: hidden; }
   :global(html[data-site-loading="loading"] body > :not(.site-loader):not(script)) { visibility: hidden; }
-  @keyframes trace-vector {
-    0% { stroke-dashoffset: 1000; }
-    100% { stroke-dashoffset: 0; }
-  }
-  @keyframes pulse-tip { 0%, 96% { opacity: 1; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .site-loader { display: none; } }
 </style>
 
@@ -54,13 +58,109 @@ const pulsePath = `M0 ${forwardEdge[1]}${forwardEdge[2]}`;
     if (!loader || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const root = document.documentElement;
+    const trace = loader.querySelector(".pulse-trace");
+    const tip = loader.querySelector(".pulse-tip");
+    const vector = loader.querySelector(".loader-vector");
     const startedAt = performance.now();
+    const pulseDuration = 4400;
+    const exitDuration = 900;
+    loader.style.setProperty("--loader-exit-duration", `${exitDuration}ms`);
     let exiting = false;
+    let essentialsReady = false;
+    let tailReached = false;
     let fallback;
+    let readyDeadline;
     let exitTimer;
+    let pulseFrame;
+    let pulseResizeObserver;
+
+    // One clock drives the path, its tip and the HTML wrapper's visual effects.
+    const animatePulse = () => {
+      if (!(trace instanceof SVGPathElement) || !tip || !vector) return;
+
+      const svg = trace.ownerSVGElement;
+      const length = trace.getTotalLength();
+      // Find upward peaks once; smaller SVG y values are higher on screen.
+      const sampleCount = 384;
+      const heights = Array.from({ length: sampleCount + 1 }, (_, index) =>
+        trace.getPointAtLength(length * index / sampleCount).y
+      );
+      // Walk back through the final horizontal segment to locate the reveal cue.
+      let tailIndex = sampleCount;
+      while (tailIndex > 0 && Math.abs(heights[tailIndex - 1] - heights[sampleCount]) < .05) tailIndex--;
+      const tailStart = tailIndex / sampleCount;
+      const peaks = [];
+      for (let index = 1; index < sampleCount; index++) {
+        if (heights[index] >= heights[index - 1] || heights[index] >= heights[index + 1]) continue;
+        let left = (index - 1) / sampleCount;
+        let right = (index + 1) / sampleCount;
+        for (let step = 0; step < 8; step++) {
+          const a = left + (right - left) / 3;
+          const b = right - (right - left) / 3;
+          if (trace.getPointAtLength(length * a).y < trace.getPointAtLength(length * b).y) right = b;
+          else left = a;
+        }
+        peaks.push((left + right) / 2);
+      }
+      const beats = peaks.map((peak, index) => {
+        const previous = peaks[index - 1] ?? 0;
+        const next = peaks[index + 1] ?? 1;
+        // Fast rise, with a return three times longer; leave room for the next beat.
+        const rise = Math.min(.02, (peak - previous) / 4, (next - peak) / 4);
+        return { peak, rise, fall: rise * 3 };
+      });
+      // Only recalculate the line weight when the viewport changes, not per frame.
+      // Avoid non-scaling-stroke: it changes the coordinate system of the dashes.
+      const updateStrokeWidth = () => {
+        // Layout dimensions exclude the wrapper's animated CSS zoom.
+        const scale = Math.min(svg.clientWidth / 1920, svg.clientHeight / 380);
+        if (scale > 0) svg.style.setProperty("--pulse-stroke-width", `${1.5 / scale}`);
+      };
+
+      updateStrokeWidth();
+      trace.setAttribute("stroke-dasharray", `${length} ${length}`);
+      trace.setAttribute("stroke-dashoffset", `${length}`);
+      pulseResizeObserver = new ResizeObserver(updateStrokeWidth);
+      pulseResizeObserver.observe(svg);
+
+      const renderPulse = progress => {
+        const distance = length * progress;
+        const point = trace.getPointAtLength(distance);
+        let strength = 0;
+        for (const { peak, rise, fall } of beats) {
+          const phase = progress < peak ? (peak - progress) / rise : (progress - peak) / fall;
+          if (phase < 1) strength = Math.max(strength, (1 + Math.cos(Math.PI * phase)) / 2);
+        }
+
+        trace.setAttribute("stroke-dashoffset", `${length - distance}`);
+        tip.setAttribute("transform", `translate(${point.x} ${point.y})`);
+        tip.style.opacity = `${Math.min(1, (1 - progress) / .035)}`;
+        vector.style.transform = `scale(${1 + .08 * strength})`;
+        vector.style.opacity = `${1 - .55 * strength}`;
+      };
+
+      // Place the tip before first paint. No layout reads in the frame loop.
+      renderPulse(0);
+      let pulseStartedAt;
+      const drawFrame = now => {
+        pulseStartedAt ??= now;
+        const progress = Math.min(1, (now - pulseStartedAt) / pulseDuration);
+        renderPulse(progress);
+        if (progress >= tailStart) {
+          tailReached = true;
+          if (essentialsReady) dismiss();
+        }
+        if (progress < 1) pulseFrame = window.requestAnimationFrame(drawFrame);
+      };
+      pulseFrame = window.requestAnimationFrame(drawFrame);
+    };
+
     const finish = () => {
       window.clearTimeout(fallback);
       window.clearTimeout(exitTimer);
+      window.clearTimeout(readyDeadline);
+      window.cancelAnimationFrame(pulseFrame);
+      pulseResizeObserver?.disconnect();
       loader.hidden = true;
       root.removeAttribute("data-site-loading");
     };
@@ -69,13 +169,15 @@ const pulsePath = `M0 ${forwardEdge[1]}${forwardEdge[2]}`;
       exiting = true;
       root.setAttribute("data-site-loading", "exiting");
       loader.setAttribute("data-exiting", "");
-      exitTimer = window.setTimeout(finish, 350);
+      window.clearTimeout(readyDeadline);
+      exitTimer = window.setTimeout(finish, exitDuration);
     };
 
     // Register the escape hatch before starting any asset-loading work.
-    fallback = window.setTimeout(finish, 5500);
+    fallback = window.setTimeout(finish, 5000 + exitDuration + 500);
     root.setAttribute("data-site-loading", "loading");
     loader.hidden = false;
+    animatePulse();
     window.addEventListener("pageshow", event => {
       if (event.persisted) finish();
     });
@@ -89,9 +191,11 @@ const pulsePath = `M0 ${forwardEdge[1]}${forwardEdge[2]}`;
         else resolve();
       });
       const ready = Promise.allSettled([heroReady, document.fonts?.ready]);
-      const minimum = new Promise(resolve => window.setTimeout(resolve, Math.max(0, 2400 - (performance.now() - startedAt))));
-      const deadline = new Promise(resolve => window.setTimeout(resolve, Math.max(0, 5000 - (performance.now() - startedAt))));
-      Promise.race([Promise.all([ready, minimum]), deadline]).then(dismiss, dismiss);
+      ready.then(() => {
+        essentialsReady = true;
+        if (tailReached && !loader.hidden) dismiss();
+      });
+      readyDeadline = window.setTimeout(dismiss, Math.max(0, 5000 - (performance.now() - startedAt)));
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", waitForEssentials, { once: true });
     else waitForEssentials();

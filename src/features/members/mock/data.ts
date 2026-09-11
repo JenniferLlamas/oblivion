@@ -8,7 +8,7 @@ export const members: Members.BandMember[] = [
   },
   {
     "src": "/integrantes/integrante-1.jpg",
-    "nombre": "Leo",
+    "nombre": "Leonardo Alvarado",
     "posicion": "Bajista"
   },
   {

@@ -13,6 +13,7 @@ import { photos } from "@features/gallery/mock/data";
         <rect width="1360" height="520" fill="#bcbcbc" />
         <image href={photos[0].src} width="1360" height="520" preserveAspectRatio="xMidYMid slice" />
       </g>
+      <text class="band-title-outline" x="0" y="505" textLength="1360" lengthAdjust="spacingAndGlyphs" fill="none">OBLIVION</text>
     </svg>
   </h1>
   <nav class="hero-links" aria-label="Explorar Oblivion">
@@ -39,6 +40,7 @@ import { photos } from "@features/gallery/mock/data";
   .band-title { width: 100%; line-height: 0; animation: title-enter .9s ease-out both; }
   .band-title svg { display: block; width: 100%; height: auto; overflow: visible; }
   .band-title text { font: 400 580px var(--font-display); }
+  .band-title-outline { display: none; pointer-events: none; }
   .band-title image { filter: brightness(1.5) saturate(.75); }
   .hero-links { display: flex; justify-content: space-between; gap: 24px; padding: 18px 0 30px; }
   .hero-links a { position: relative; font: 400 clamp(2rem, 7.5vw, 9rem)/1.1 var(--font-display); text-transform: uppercase; color: #858585; transition: color .2s; }
@@ -53,6 +55,7 @@ import { photos } from "@features/gallery/mock/data";
   blockquote { margin: 0 0 24px; color: var(--muted); }
   @keyframes title-enter { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
   @media (max-width: 767px) {
+    .band-title-outline { display: block; stroke: #fff; stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
     .band-introduction { padding-top: 30px; }
     .hero-links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; padding-block: 28px 36px; }
     .hero-links a { font-size: clamp(2rem, 10vw, 4rem); }
